@@ -45,8 +45,8 @@
       );
 
       rpmSrc = pkgs.fetchurl {
-        url = "https://rpmfind.net/linux/mageia/distrib/9/x86_64/media/core/updates/lib64sodium23-1.0.18-3.1.mga9.x86_64.rpm";
-        hash = "sha256-C7fmrGQqEV4xDalP8MbW84FNJg+jMbXY1QILkHFQ2xs=";
+        url = "https://rpmfind.net/linux/openmandriva/6.0/repository/x86_64/main/release/lib64sodium23-1.0.18-1-omv4090.x86_64.rpm";
+        hash = "sha256-d8hviZPJs/OeiCBufG+Q1Z1mieyFGsE0DRd2FwM8rLo=";
       };
       coppeliaIcon = pkgs.fetchurl {
         url = "https://www.coppeliarobotics.com/assets/img/coppeliaSim-only-logo.svg";
