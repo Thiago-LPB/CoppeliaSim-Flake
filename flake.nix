@@ -14,10 +14,10 @@
         inherit system;
       };
 
-      version = "4.10.0";
+      version = "4.11.0";
       rev = "rev0";
       full_version = "V" + (pkgs.lib.replaceStrings ["."] ["_"] version) + "_" + rev;
-      ubuntu_version = "24_04";
+      ubuntu_version = "26_04";
 
       desktopItem = pkgs.makeDesktopItem {
         name = "coppelia";
@@ -93,9 +93,9 @@
 
       coppeliaTypes = ["edu" "pro" "lite" "default"]; 
       pkgsHashes = {
-        edu = "sha256-+2KUfDynAV5/UmgwrqwEoeeRQCc2itIjCmQZD5f2i7o=";
-        pro = "sha256-BT8ZPwcjz1h7wQ3NOCD9mCboAuFa8dfh2jVHuQqHqSQ=";
-        lite = "sha256-uV+rL/brLRq8fnfoCwIEBOx6P2OW7y43LJRF0DyxNuI=";
+        edu = "sha256-uyOkcpDi8BRgbYPTrAo65z0T1mLGSp9ColQHRq0sqSw=";
+        pro = "sha256-PXG++tV8pdsvtFNVlVFL4zYVfxXfrTBqqtaXbjQlV80=";
+        lite = "sha256-rnNMfObF1rofOVkAfzt7L/JzWhrV4FQZ6KPnrnSY8pA=";
       };
       forAllTypes = pkgs.lib.genAttrs coppeliaTypes;
       finalType = type: if type == "default" then "edu" else type;
@@ -104,7 +104,7 @@
       packages.${system} = forAllTypes(type: 
         pkgs.stdenv.mkDerivation {
           inherit buildInputs meta version;
-          pname = "Coppelia-nix";
+          pname = "CoppeliaSim";
 
           src = pkgs.fetchurl {
             url = "https://downloads.coppeliarobotics.com/${full_version}/CoppeliaSim_${pkgs.lib.strings.toSentenceCase (finalType type)}_${full_version}_Ubuntu${ubuntu_version}.tar.xz";
